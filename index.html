@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>フラッシュ九九 練習アプリ</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>フラッシュ九九（段別）</h1>
+      <p class="lead">
+        1〜9の段を選んで、自動フラッシュまたは手動で九九を練習できます。
+      </p>
+
+      <section class="panel">
+        <h2>設定</h2>
+
+        <label for="danSelect">1) 段をえらぶ</label>
+        <select id="danSelect"></select>
+
+        <label for="patternSelect">2) パターン</label>
+        <select id="patternSelect">
+          <option value="asc">あがり九九（1→9）</option>
+          <option value="desc">さがり九九（9→1）</option>
+          <option value="random">ばらばら九九</option>
+        </select>
+
+        <label for="modeSelect">3) 表示モード</label>
+        <select id="modeSelect">
+          <option value="auto">自動フラッシュ</option>
+          <option value="manual">練習枠（手動）</option>
+        </select>
+
+        <label for="speedSelect">スピード（1枚あたり）</label>
+        <select id="speedSelect">
+          <option value="500">0.5秒（上級）</option>
+          <option value="1000" selected>1秒（ふつう）</option>
+          <option value="2000">2秒（ふつう）</option>
+          <option value="3000">3秒（ゆっくり）</option>
+        </select>
+
+        <label for="voiceEnabled">音声</label>
+        <select id="voiceEnabled">
+          <option value="on" selected>あり</option>
+          <option value="off">なし</option>
+        </select>
+      </section>
+
+      <section class="actions">
+        <button id="startBtn">▶ フラッシュ九九スタート</button>
+        <button id="stopBtn" class="danger">■ とめる</button>
+        <button id="nextBtn">➜ 次へ（手動）</button>
+      </section>
+
+      <section class="display">
+        <div class="meta">
+          <span id="metaDan">段: -</span>
+          <span id="metaPattern">パターン: -</span>
+          <span id="metaMode">モード: -</span>
+        </div>
+        <div id="flashCard" class="card">スタートを押してください</div>
+        <p class="hint">
+          手動モードでは「次へ」で、問題 → 答え → 次の問題… と進みます。
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
